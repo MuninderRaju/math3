@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Maths Mock Test - Part 3</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff8e1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #ef6c00, #ff9800); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #fff3e0; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ffe0b2; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #ef6c00; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fff3e0; border-color: #ef6c00; }
+        #submit-btn { width: 100%; padding: 15px; background: #ef6c00; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #ef6c00; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #fff3e0; border-radius: 5px; font-size: 0.95rem; color: #e65100; border: 1px dashed #ef6c00; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #ef6c00; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Maths Paper-2: Part 3</h1>
+        <p>Arithmetic-2: Profit/Loss, Interest, Time & Work (లాభనష్టాలు, వడ్డీలు, కాలం-పని)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #e65100; font-size: 1.2rem;">Time Left: 45:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Your Result / మీ ఫలితం</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. If Cost Price (CP) is 500 and Selling Price (SP) is 600, find Profit%: | కొన్నవెల 500 మరియు అమ్మినవెల 600 అయితే లాభ శాతం ఎంత?", options: ["10%", "20%", "25%", "15%"], correct: 1, exp: "Profit = 600-500 = 100. Profit% = (100/500)*100 = 20%. | వివరణ: లాభం = 100. లాభ శాతం = (100/500)*100 = 20%." },
+        { q: "2. A can do a work in 10 days, B in 15 days. How many days together? | A ఒక పనిని 10 రోజుల్లో, B 15 రోజుల్లో చేస్తే, ఇద్దరూ కలిసి ఎన్ని రోజుల్లో చేస్తారు?", options: ["5 days", "6 days", "8 days", "12 days"], correct: 1, exp: "Formula: (a*b)/(a+b) = (10*15)/(10+15) = 150/25 = 6. | వివరణ: సూత్రం (a*b)/(a+b) ప్రకారం: 150/25 = 6 రోజులు." },
+        { q: "3. Find Simple Interest on 2000 at 5% for 2 years: | 2000 రూపాయలపై 5% వడ్డీ రేటుతో 2 ఏళ్లకు అయ్యే బారువడ్డీ ఎంత?", options: ["100", "200", "400", "500"], correct: 1, exp: "SI = (P*T*R)/100 = (2000*2*5)/100 = 200. | వివరణ: SI = (2000*2*5)/100 = 200 రూపాయలు." },
+        { q: "4. If loss is 10% and CP is 900, find SP: | నష్టం 10% మరియు కొన్నవెల 900 అయితే అమ్మినవెల ఎంత?", options: ["810", "990", "800", "850"], correct: 0, exp: "SP = 90% of 900 = 0.9 * 900 = 810. | వివరణ: అమ్మినవెల = 900 లో 90% = 810." },
+        { q: "5. A person travels at 60 kmph. How much distance in 3 hours? | ఒక వ్యక్తి గంటకు 60 కిమీ వేగంతో వెళ్తే, 3 గంటల్లో ఎంత దూరం ప్రయాణిస్తాడు?", options: ["120 km", "180 km", "200 km", "240 km"], correct: 1, exp: "Distance = Speed * Time = 60 * 3 = 180. | వివరణ: దూరం = వేగం * కాలం = 60 * 3 = 180 కిమీ." },
+        { q: "6. If 12 men can finish a work in 20 days, 15 men can do it in: | 12 మంది ఒక పనిని 20 రోజుల్లో చేస్తే, 15 మంది ఎన్ని రోజుల్లో చేస్తారు?", options: ["15 days", "16 days", "18 days", "25 days"], correct: 1, exp: "M1*D1 = M2*D2 => 12*20 = 15*D2 => D2 = 240/15 = 16. | వివరణ: 12*20 = 15*రోజులు. అప్పుడు రోజులు = 240/15 = 16." },
+        { q: "7. Amount at the end of 1 year on 1000 at 10% Compound Interest: | 1000 రూపాయలపై 10% చక్రవడ్డీతో 1 ఏడు తర్వాత అయ్యే మొత్తం ఎంత?", options: ["1100", "1210", "1110", "1000"], correct: 0, exp: "CI for 1st year is same as SI. 1000 + 10% of 1000 = 1100. | వివరణ: మొదటి ఏడాదికి బారువడ్డీ, చక్రవడ్డీ సమానం. 1000 + 100 = 1100." },
+        { q: "8. A fan is sold for 450 at 10% loss. Find its CP: | ఒక ఫ్యాన్ ను 10% నష్టానికి 450 కి అమ్మితే, దాని కొన్నవెల ఎంత?", options: ["500", "400", "550", "495"], correct: 0, exp: "90% = 450 => 100% = (450/90)*100 = 500. | వివరణ: 90% విలువ 450 అయితే, 100% విలువ 500 అవుతుంది." },
+        { q: "9. A train 100m long passes a pole in 5 seconds. Find its speed: | 100 మీ పొడవున్న రైలు ఒక స్తంభాన్ని 5 సెకన్లలో దాటితే, దాని వేగం ఎంత?", options: ["20 m/s", "50 m/s", "10 m/s", "25 m/s"], correct: 0, exp: "Speed = Distance/Time = 100/5 = 20 m/s. | వివరణ: వేగం = దూరం/కాలం = 100/5 = 20 మీ/సె." },
+        { q: "10. Ratio of CP and SP is 4:5. Find Profit%: | కొన్నవెల, అమ్మినవెల నిష్పత్తి 4:5 అయితే లాభ శాతం ఎంత?", options: ["20%", "25%", "10%", "30%"], correct: 1, exp: "Profit = 5-4 = 1. Profit% = (1/4)*100 = 25%. | వివరణ: లాభం 1 భాగం. లాభ శాతం = (1/4)*100 = 25%." },
+        { q: "11. Discount is always calculated on: | డిస్కౌంట్ ఎల్లప్పుడూ దేనిపై లెక్కిస్తారు?", options: ["Cost Price", "Marked Price | ప్రకటిత వెల", "Selling Price", "Profit"], correct: 1, exp: "Discount is reduced from the Marked Price (MP). | వివరణ: డిస్కౌంట్ ఎల్లప్పుడూ ప్రకటిత వెల (MP) పై ఇస్తారు." },
+        { q: "12. In how many years will 500 double at 10% Simple Interest? | 10% బారువడ్డీతో 500 రూపాయలు ఎన్ని ఏళ్లలో రెట్టింపు అవుతాయి?", options: ["5 years", "10 years", "8 years", "12 years"], correct: 1, exp: "To double, SI must equal Principal (500). T = (500*100)/(500*10) = 10. | వివరణ: రెట్టింపు అవ్వాలంటే వడ్డీ అసలుతో సమానం కావాలి. కాలం = 10 ఏళ్లు." },
+        { q: "13. Successive discounts of 10% and 10% are equal to a single discount of: | 10% మరియు 10% వరుస డిస్కౌంట్లు ఏ ఒకే డిస్కౌంట్ కు సమానం?", options: ["20%", "19%", "18%", "21%"], correct: 1, exp: "10+10 - (10*10)/100 = 20 - 1 = 19%. | వివరణ: వరుస డిస్కౌంట్ల సూత్రం x+y - xy/100 ప్రకారం: 10+10-1 = 19%." },
+        { q: "14. A pipe fills a tank in 4 hours, another empties in 6 hours. Together: | ఒక పైపు ట్యాంకును 4 గంటల్లో నింపితే, మరొకటి 6 గంటల్లో ఖాళీ చేస్తుంది. రెండూ కలిస్తే:", options: ["10 hours", "12 hours", "2 hours", "24 hours"], correct: 1, exp: "Net work = 1/4 - 1/6 = 1/12. So 12 hours. | వివరణ: నికర పని 1/4 - 1/6 = 1/12. అంటే 12 గంటలు పడుతుంది." },
+        { q: "15. A man buys oranges at 5 for 10 rupees and sells at 2 for 5 rupees. Profit%: | ఒక వ్యక్తి 10 రూపాయలకు 5 చొప్పున కొని, 5 రూపాయలకు 2 చొప్పున అమ్మితే లాభ శాతం?", options: ["20%", "25%", "50%", "None"], correct: 1, exp: "CP of 1 = 2, SP of 1 = 2.5. Profit = 0.5. Profit% = (0.5/2)*100 = 25%. | వివరణ: ఒకటి కొన్నవెల 2, అమ్మినవెల 2.5. లాభ శాతం 25%." },
+        { q: "16. To convert km/h into m/s, multiply by: | కిమీ/గం ను మీ/సె లోకి మార్చడానికి దేనితో గుణించాలి?", options: ["5/18", "18/5", "10/3", "3.6"], correct: 0, exp: "1 km/h = 1000m / 3600s = 5/18 m/s. | వివరణ: కిమీ/గం ను 5/18 తో గుణిస్తే మీ/సె వస్తుంది." },
+        { q: "17. If SP is 120 and profit is 20, find Profit%: | అమ్మినవెల 120 మరియు లాభం 20 అయితే లాభ శాతం ఎంత?", options: ["20%", "25%", "16.66%", "10%"], correct: 1, exp: "CP = 120-20 = 100. Profit% = (20/100)*100 = 20%. | వివరణ: కొన్నవెల = 100. లాభ శాతం = (20/100)*100 = 20%." },
+        { q: "18. Simple Interest for 3 years at 10% is 600. Find Principal: | 10% వడ్డీ రేటుతో 3 ఏళ్లకు అయ్యే బారువడ్డీ 600 అయితే, అసలు ఎంత?", options: ["2000", "3000", "1500", "2500"], correct: 0, exp: "P = (SI*100)/(R*T) = (600*100)/(10*3) = 2000. | వివరణ: అసలు = (600*100)/(10*3) = 2000 రూపాయలు." },
+        { q: "19. A can do a work in 12 days. Efficiency of B is 20% more than A. B takes: | A ఒక పనిని 12 రోజుల్లో చేస్తాడు. B సామర్థ్యం A కంటే 20% ఎక్కువ. B ఎన్ని రోజుల్లో చేస్తాడు?", options: ["10 days", "14 days", "15 days", "9 days"], correct: 0, exp: "Efficiency ratio A:B = 100:120 = 5:6. Time ratio = 6:5. 6 parts = 12, so 5 parts = 10. | వివరణ: సామర్థ్యం పెరిగితే కాలం తగ్గుతుంది. B కి 10 రోజులు పడుతుంది." },
+        { q: "20. At what rate will 1000 become 1331 in 3 years at CI? | 1000 రూపాయలు 3 ఏళ్లలో 1331 కావాలంటే చక్రవడ్డీ రేటు ఎంత ఉండాలి?", options: ["5%", "10%", "15%", "20%"], correct: 1, exp: "1331/1000 = (1 + R/100)^3 => 1.1 = 1 + R/100 => R = 10%. | వివరణ: (11/10) క్యూబ్ కాబట్టి వడ్డీ రేటు 10%." },
+        { q: "21. A car covers 300m in 15 seconds. Speed in km/h: | ఒక కారు 300 మీటర్లను 15 సెకన్లలో దాటితే, దాని వేగం కిమీ/గం లో ఎంత?", options: ["72", "60", "45", "80"], correct: 0, exp: "Speed = 300/15 = 20 m/s. In km/h = 20 * 18/5 = 72 km/h. | వివరణ: 20 మీ/సె ను 18/5 తో గుణిస్తే 72 కిమీ/గం వస్తుంది." },
+        { q: "22. If 8 articles CP = 6 articles SP, find profit%: | 8 వస్తువుల కొన్నవెల = 6 వస్తువుల అమ్మినవెల అయితే లాభ శాతం ఎంత?", options: ["25%", "33.33%", "20%", "15%"], correct: 1, exp: "Profit% = [(8-6)/6]*100 = (2/6)*100 = 33.33%. | వివరణ: లాభం 2 వస్తువులు. లాభ శాతం = (2/6)*100 = 33.33%." },
+        { q: "23. Work done by a man in 1 day is 1/15. Total days to finish: | ఒక వ్యక్తి రోజుకు 1/15 వంతు పని చేస్తే, మొత్తం పని ఎన్ని రోజుల్లో పూర్తవుతుంది?", options: ["15 days", "10 days", "5 days", "20 days"], correct: 0, exp: "Total days = Reciprocal of 1-day work = 15. | వివరణ: ఒక రోజు పనికి వ్యుత్క్రమమే మొత్తం కాలం (15 రోజులు)." },
+        { q: "24. Find the difference between CI and SI on 1000 at 10% for 2 years: | 1000 రూపాయలపై 10% వడ్డీతో 2 ఏళ్లకు చక్రవడ్డీ, బారువడ్డీల మధ్య తేడా ఎంత?", options: ["10", "20", "5", "100"], correct: 0, exp: "Difference = P(R/100)^2 = 1000(10/100)^2 = 10. | వివరణ: తేడా సూత్రం P(R/100)^2 ప్రకారం: 10 రూపాయలు." },
+        { q: "25. By selling a mobile for 2400, a man gains 20%. Find CP: | ఒక మొబైల్ ను 2400 కి అమ్మడం వల్ల 20% లాభం వస్తే, దాని కొన్నవెల ఎంత?", options: ["2000", "2200", "1800", "2100"], correct: 0, exp: "120% = 2400 => 100% = (2400/120)*100 = 2000. | వివరణ: 120% విలువ 2400 అయితే, కొన్నవెల 2000 అవుతుంది." },
+        { q: "26. Speed of a boat in still water is 10 km/h, stream is 2 km/h. Downstream speed: | నిలకడ నీటిలో పడవ వేగం 10 కిమీ/గం, ప్రవాహ వేగం 2 కిమీ/గం అయితే ప్రవాహ దిశలో వేగం?", options: ["12 km/h", "8 km/h", "20 km/h", "5 km/h"], correct: 0, exp: "Downstream = 10 + 2 = 12 km/h. | వివరణ: ప్రవాహ దిశలో వేగం = పడవ వేగం + ప్రవాహ వేగం = 12 కిమీ/గం." },
+        { q: "27. A, B, C can do a work in 10, 12, 15 days. Together: | A, B, C లు ఒక పనిని 10, 12, 15 రోజుల్లో చేస్తే, ముగ్గురూ కలిసి ఎన్ని రోజుల్లో చేస్తారు?", options: ["4 days", "5 days", "6 days", "8 days"], correct: 0, exp: "1/10 + 1/12 + 1/15 = (6+5+4)/60 = 15/60 = 1/4. So 4 days. | వివరణ: ముగ్గురి ఒక రోజు పని 1/4. అంటే 4 రోజుల్లో పూర్తవుతుంది." },
+        { q: "28. Marked Price is 800, Selling Price is 720. Find Discount%: | ప్రకటిత వెల 800, అమ్మినవెల 720 అయితే డిస్కౌంట్ శాతం ఎంత?", options: ["10%", "8%", "12%", "15%"], correct: 0, exp: "Discount = 800-720 = 80. Discount% = (80/800)*100 = 10%. | వివరణ: డిస్కౌంట్ 80. డిస్కౌంట్ శాతం = (80/800)*100 = 10%." },
+        { q: "29. If speed is tripled, time taken to cover same distance becomes: | వేగం మూడు రెట్లు పెరిగితే, అదే దూరాన్ని దాటడానికి పట్టే కాలం ఏమవుతుంది?", options: ["One-third | మూడవ వంతు", "Triple | మూడు రెట్లు", "Same | మారదు", "Double | రెండు రెట్లు"], correct: 0, exp: "Speed and Time are inversely proportional. | వివరణ: వేగం, కాలం విలోమానుపాతంలో ఉంటాయి. కాబట్టి కాలం 1/3 అవుతుంది." },
+        { q: "30. SI on a sum is 1/9 of the principal, and years = rate. Find rate: | బారువడ్డీ అసలులో 1/9 వంతు మరియు కాలం, వడ్డీ రేటు సమానం అయితే వడ్డీ రేటు ఎంత?", options: ["3.33%", "10%", "9%", "3%"], correct: 0, exp: "SI = P/9, T=R. P/9 = (P*R*R)/100 => R^2 = 100/9 => R = 10/3 = 3.33%. | వివరణ: R^2 = 100/9 నుండి R = 3.33% వస్తుంది." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Explanation / వివరణ:</strong><br>${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
